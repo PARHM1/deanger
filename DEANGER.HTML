@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THE LAST MEMORY | آخرین خاطره</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #08090c;
+        color: #b7b7bd;
+        font-family: "Vazirmatn", sans-serif;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.9)),
+          url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600");
+        background-size: cover;
+        background-position: center;
+        z-index: -2;
+        filter: grayscale(100%);
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(transparent, #000 120%);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      header {
+        padding: 25px 8%;
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #25252a;
+        letter-spacing: 3px;
+      }
+
+      .logo {
+        color: #aaa;
+        font-size: 15px;
+      }
+
+      .status {
+        font-size: 11px;
+        color: #555;
+      }
+
+      .hero {
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 30px;
+      }
+
+      .small {
+        color: #666;
+        letter-spacing: 5px;
+        font-size: 11px;
+      }
+
+      h1 {
+        font-size: clamp(35px, 7vw, 75px);
+        color: #ddd;
+        font-weight: 300;
+        margin: 25px 0;
+        letter-spacing: 8px;
+      }
+
+      .hero p {
+        color: #888;
+        line-height: 2.5;
+        max-width: 550px;
+      }
+
+      button {
+        background: transparent;
+        border: 1px solid #555;
+        color: #aaa;
+        padding: 13px 35px;
+        margin-top: 35px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: 0.4s;
+      }
+
+      button:hover {
+        background: #aaa;
+        color: #08090c;
+      }
+
+      main {
+        max-width: 850px;
+        margin: auto;
+        padding: 50px 25px;
+      }
+
+      .chapter {
+        margin: 100px 0;
+        padding: 35px;
+        border-right: 1px solid #444;
+        background: rgba(5, 5, 8, 0.55);
+        opacity: 0;
+        transform: translateY(25px);
+        transition: 1.2s;
+      }
+
+      .chapter.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .chapter h2 {
+        color: #ddd;
+        font-size: 22px;
+        font-weight: 400;
+        margin-bottom: 25px;
+      }
+
+      .chapter p {
+        font-size: 15px;
+        line-height: 3;
+        color: #92929a;
+      }
+
+      .date {
+        color: #555;
+        font-size: 11px;
+        margin-bottom: 15px;
+      }
+
+      .letter {
+        border: 1px solid #333;
+        padding: 35px;
+        margin-top: 30px;
+        background: rgba(20, 20, 25, 0.5);
+        line-height: 3;
+        color: #aaa;
+      }
+
+      .final {
+        text-align: center;
+        padding: 120px 20px;
+      }
+
+      .final h2 {
+        font-size: 30px;
+        font-weight: 300;
+        color: #ddd;
+      }
+
+      .final p {
+        margin-top: 30px;
+        line-height: 3;
+        color: #777;
+      }
+
+      footer {
+        text-align: center;
+        padding: 35px;
+        border-top: 1px solid #222;
+        color: #444;
+        font-size: 11px;
+      }
+
+      #rain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.13;
+        z-index: 5;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M10 10l-3 15 M50 30l-3 15 M80 5l-3 15' stroke='white' stroke-width='1'/%3E%3C/svg%3E");
+        animation: rain 0.4s linear infinite;
+      }
+
+      @keyframes rain {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 0 100px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .chapter {
+          padding: 20px;
+        }
+        header {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="rain"></div>
+
+    <header>
+      <div class="logo">THE LAST MEMORY</div>
+      <div class="status">ARCHIVE No. 001</div>
+    </header>
+
+    <section class="hero">
+      <div class="small">A STORY ABOUT MEMORY AND LOSS</div>
+
+      <h1>آخرین خاطره</h1>
+
+      <p>
+        بعضی آدم‌ها وارد زندگی ما نمی‌شوند که برای همیشه بمانند... اما حتی پس از
+        رفتنشان، چیزی از آن‌ها در قلب ما باقی می‌ماند.
+      </p>
+
+      <button
+        onclick="
+          document
+            .getElementById('story')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        خواندن داستان
+      </button>
+    </section>
+
+    <main id="story">
+      <section class="chapter">
+        <div class="date">CHAPTER 01 — 2018</div>
+        <h2>پسری که کسی صدایش نمی‌کرد</h2>
+
+        <p>
+          اسمش آرمان بود. شانزده سال داشت و در شهری زندگی می‌کرد که شب‌هایش از
+          روزهایش طولانی‌تر به نظر می‌رسید. هر روز به مدرسه می‌رفت، به خانه
+          برمی‌گشت، پشت پنجره می‌نشست و به آدم‌هایی نگاه می‌کرد که با دوستانشان
+          می‌خندیدند. هیچ‌کس منتظر پیامش نبود. هیچ‌کس نمی‌پرسید امروز چه‌کار
+          کرده است. او هم کم‌کم یاد گرفته بود درباره تنهایی‌اش چیزی نگوید. در
+          دفترش یک جمله نوشته بود: «عجیب است؛ در شهری با میلیون‌ها نفر، حتی یک
+          نفر هم نیست که منتظر دیدنش باشم.»
+        </p>
+      </section>
+
+      <section class="chapter">
+        <div class="date">CHAPTER 02 — 2020</div>
+        <h2>یک پیام ساده</h2>
+
+        <p>
+          یک روز پاییزی، وقتی باران به پنجره می‌خورد، پیامی دریافت کرد. فرستنده
+          دختری به نام آوا بود. او فقط نوشته بود: «سلام. چرا همیشه تنهایی؟»
+          آرمان چند دقیقه به صفحه نگاه کرد. نمی‌دانست چه جوابی بدهد. بالاخره
+          نوشت: «نمی‌دونم. شاید کسی رو ندارم.» آوا جواب داد: «خب، از امروز
+          می‌تونی با من حرف بزنی.» شاید برای خیلی‌ها این فقط یک پیام معمولی بود.
+          اما برای آرمان، اولین باری بود که کسی بدون دلیل خاصی به یادش افتاده
+          بود.
+        </p>
+      </section>
+
+      <section class="chapter">
+        <div class="date">CHAPTER 03 — 2021</div>
+        <h2>روزهایی که رنگ داشتند</h2>
+
+        <p>
+          ماه‌ها گذشت. آرمان و آوا هر روز صحبت می‌کردند. درباره فیلم‌ها، مدرسه،
+          باران و آرزوهایشان. آوا عاشق آسمان شب بود. آرمان عاشق سکوت. یک روز آوا
+          گفت: «می‌دونی آرمان؟ تو همیشه فکر می‌کنی کسی تو رو نمی‌بینه، ولی من
+          می‌بینمت.» آرمان برای اولین بار بعد از مدت‌ها احساس کرد لازم نیست برای
+          کسی نقش بازی کند. او دیگر تمام روزهایش را فقط نمی‌شمرد. برای فردا هم
+          دلیلی برای بیدار شدن داشت: یک گفت‌وگوی ساده با یک دوست.
+        </p>
+      </section>
+
+      <section class="chapter">
+        <div class="date">CHAPTER 04 — 2022</div>
+        <h2>آخرین پاییز آوا</h2>
+
+        <p>
+          پاییز آن سال متفاوت بود. آوا کمتر پیام می‌داد. گاهی ساعت‌ها ناپدید
+          می‌شد. یک روز به آرمان گفت که مدتی است با یک بیماری جدی دست‌وپنجه نرم
+          می‌کند. آرمان نمی‌دانست چه بگوید. فقط نوشت: «من اینجام. هر وقت خواستی
+          حرف بزن.» روزها گذشتند. تا اینکه یک صبح سرد، مادر آوا به آرمان پیام
+          داد. نوشته بود: «آوا دیشب از دنیا رفت. می‌خواستم تو هم بدانی.» آرمان
+          مدت زیادی به صفحه خیره ماند. دنیا همان دنیا بود. ساعت همان ساعت را
+          نشان می‌داد. باران همچنان می‌بارید. اما یکی از مهم‌ترین صداهای
+          زندگی‌اش دیگر به او پاسخ نمی‌داد.
+        </p>
+      </section>
+
+      <section class="chapter">
+        <div class="date">CHAPTER 05 — 2023</div>
+        <h2>پیام‌هایی که دیگر نمی‌رسیدند</h2>
+
+        <p>
+          آرمان هنوز گاهی گفت‌وگوهای قدیمی‌شان را می‌خواند. به آخرین عکس آسمانی
+          که آوا فرستاده بود نگاه می‌کرد. گاهی می‌خواست چیزی برایش بنویسد، بعد
+          یادش می‌آمد که دیگر پاسخی دریافت نخواهد کرد. دوباره روزهای سختی شروع
+          شده بودند. او احساس می‌کرد بخشی از زندگی‌اش در همان پاییز جا مانده
+          است. اما یک چیز را فراموش کرده بود: آوا دوست داشت او زندگی کند، دوست
+          پیدا کند، بخندد و دنیا را ببیند. آرمان هنوز نمی‌توانست با نبودنش کنار
+          بیاید. ولی تصمیم گرفت این غم را به تنهایی تحمل نکند. برای اولین بار با
+          یکی از نزدیکانش درباره حال بدش حرف زد.
+        </p>
+      </section>
+
+      <section class="chapter">
+        <div class="date">CHAPTER 06 — THE LETTER</div>
+        <h2>نامه‌ای که دیر خوانده شد</h2>
+
+        <p>
+          چند ماه بعد، مادر آوا پاکتی برای آرمان فرستاد. داخل آن نامه‌ای بود که
+          آوا مدت‌ها قبل نوشته بود.
+        </p>
+
+        <div class="letter">
+          آرمان عزیز، نمی‌دانم چه زمانی این نامه را می‌خوانی. می‌خواهم یک چیز را
+          بدانی: آن روزهایی که با تو حرف می‌زدم، برای من هم روزهای ارزشمندی
+          بودند. تو همیشه می‌گفتی دنیا جای سردی است. شاید حق داشته باشی. اما
+          هنوز آدم‌های زیادی هستند که می‌توانند با یک سلام ساده، دنیای کسی را
+          کمی روشن‌تر کنند. اگر یک روز من نبودم، لطفاً تمام خاطراتمان را به غم
+          تبدیل نکن. از آسمان عکس بگیر. کتاب بخوان. با آدم‌های تازه آشنا شو. و
+          مهم‌تر از همه، وقتی دلت گرفت، با کسی حرف بزن. تو سزاوار روزهای خوبی
+          هستی. دوست تو، آوا.
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="small">FINAL ENTRY — 2026</div>
+
+        <h2>آخرین خاطره، نه آخرین صفحه</h2>
+
+        <p>
+          سال‌ها گذشت. آرمان هنوز گاهی به آسمان نگاه می‌کرد. او آوا را فراموش
+          نکرده بود. هیچ‌وقت هم قرار نبود فراموش کند. اما یاد گرفته بود که
+          دلتنگی و ادامه دادن می‌توانند هم‌زمان وجود داشته باشند. در آخرین صفحه
+          دفترش نوشت: «آوا، کاش هنوز اینجا بودی. کاش می‌توانستم یک بار دیگر از
+          چیزهای بی‌اهمیت برایت تعریف کنم. اما اگر خاطره‌ها تنها چیزی هستند که
+          از تو برایم مانده‌اند، پس مراقبشان خواهم بود. تو بخشی از داستان من
+          بودی؛ اما تمام داستان من نبودی.» ــــــــــــــــــــــــــــــ بعضی
+          خاطره‌ها تمام نمی‌شوند. فقط یاد می‌گیریم با آن‌ها زندگی کنیم.
+        </p>
+
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+          بازگشت به ابتدای داستان
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      THE LAST MEMORY © 2026
+      <br /><br />
+      A fictional story about friendship, grief and hope.
+    </footer>
+
+    <script>
+      const chapters = document.querySelectorAll(".chapter");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+
+      chapters.forEach((chapter) => observer.observe(chapter));
+    </script>
+
+    <script>
+      // THE LAST HEARTBEAT
+      const audio = new (window.AudioContext || window.webkitAudioContext)();
+
+      function heartbeat() {
+        if (audio.state === "suspended") {
+          audio.resume();
+        }
+
+        function beat(delay, frequency, duration, volume) {
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(frequency, audio.currentTime + delay);
+
+          gain.gain.setValueAtTime(0, audio.currentTime + delay);
+          gain.gain.linearRampToValueAtTime(
+            volume,
+            audio.currentTime + delay + 0.02,
+          );
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audio.currentTime + delay + duration,
+          );
+
+          osc.connect(gain);
+          gain.connect(audio.destination);
+
+          osc.start(audio.currentTime + delay);
+          osc.stop(audio.currentTime + delay + duration);
+        }
+
+        // Lub-Dub
+        beat(0, 65, 0.16, 0.35);
+        beat(0.22, 52, 0.2, 0.25);
+      }
+
+      // مرور زمان بین ضربان‌ها
+      setInterval(heartbeat, 1100);
+
+      // فعال‌سازی پس از اولین کلیک کاربر
+      document.addEventListener("click", function startHeart() {
+        heartbeat();
+        audio.resume();
+        document.removeEventListener("click", startHeart);
+      });
+    </script>
+  </body>
+</html>
